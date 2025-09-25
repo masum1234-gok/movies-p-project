@@ -28,7 +28,7 @@ movies-p-project/
 1. রিপোজিটরি ক্লোন করুন:
 
    ```bash
-   git clone https://github.com/masum1234-gok/movies-p-project.git
+   git clone https://github.com/mir-md-masum-billah/movies-p-project.git
    ```
 
 2. `index.html` বা `blogger.html` ফাইলটি আপনার ব্রাউজারে ওপেন করুন।
