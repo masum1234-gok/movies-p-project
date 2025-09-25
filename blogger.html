@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<b:template>
+  <head>
+    <b:skin><![CDATA[
+      body { background: #121212; color: #f3f4f6; font-family: Arial, sans-serif; }
+      .navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px; background: #181818; }
+      .logo { display: flex; align-items: center; }
+      .logo img { height: 32px; width: 32px; margin-right: 8px; }
+      .search-box { position: relative; max-width: 320px; width: 100%; }
+      .search-box input { width: 100%; padding: 8px 36px 8px 12px; border-radius: 6px; background: #232323; color: #f3f4f6; border: none; }
+      .search-icon { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #a1a1aa; cursor: pointer; }
+      .section-heading { display: flex; align-items: center; justify-content: space-between; margin: 32px 0 24px 0; }
+      .section-title { display: flex; align-items: center; }
+      .section-title .bar { width: 6px; height: 32px; background: #e11d48; border-radius: 4px; margin-right: 12px; }
+      .see-all { color: #e11d48; font-weight: bold; background: none; border: none; cursor: pointer; }
+      .movie-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; }
+      .movie-card { background: #181818; border-radius: 12px; overflow: hidden; position: relative; cursor: pointer; display: flex; flex-direction: column; transition: transform 0.2s, box-shadow 0.2s; }
+      .movie-card:hover { transform: scale(1.04); box-shadow: 0 8px 32px 0 rgba(0,0,0,0.4); }
+      .red-tag { background: #e11d48; color: #fff; position: absolute; top: 8px; left: 8px; font-size: 12px; font-weight: bold; padding: 2px 8px; border-radius: 4px; }
+      .movie-card img { width: 100%; height: 220px; object-fit: cover; }
+      .movie-info { flex: 1; display: flex; flex-direction: column; padding: 12px; }
+      .movie-title { font-weight: bold; font-size: 16px; margin-bottom: 4px; }
+      .movie-date { color: #a1a1aa; font-size: 13px; margin-bottom: 8px; }
+      .movie-rating { display: flex; align-items: center; margin-top: auto; }
+      .star { color: #facc15; width: 18px; height: 18px; margin-right: 4px; }
+      @media (max-width: 600px) { .movie-card img { height: 160px; } }
+    ]]></b:skin>
+  </head>
+  <body>
+    <b:section id='main' class='main-section'>
+      <div class="navbar">
+        <div class="logo">
+          <img src="https://img.icons8.com/ios-filled/50/e11d48/movie-projector.png" alt="Logo" />
+          <span style="font-size: 20px; font-weight: bold;">MovieBox</span>
+        </div>
+        <div class="search-box">
+          <input id="searchInput" type="text" placeholder="Search movies..." />
+          <span id="searchIcon" class="search-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" /></svg>
+          </span>
+        </div>
+      </div>
+      <div class="section-heading">
+        <div class="section-title">
+          <div class="bar"></div>
+          <span style="font-size: 22px; font-weight: bold;">Latest Movies</span>
+        </div>
+        <button id="seeAllBtn" class="see-all">SEE ALL</button>
+      </div>
+      <div id="movieGrid" class="movie-grid"></div>
+      <h1>hii i am masum</h1>
+      <script type="text/javascript">
+        var movies = [
+          { poster: 'https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg', tag: 'PRE-HDRip', title: 'Wonder Woman 1984', date: '2020-12-16', rating: 6.8 },
+          { poster: 'https://image.tmdb.org/t/p/w500/6KErczPBROQty7QoIsaa6wJYXZi.jpg', tag: 'Dual Audio ORG', title: 'Space Sweepers', date: '2021-02-05', rating: 7.2 },
+          { poster: 'https://image.tmdb.org/t/p/w500/9kg73Mg8WJKlB9Y2SAJzeDKAnuB.jpg', tag: 'PRE-HDRip', title: 'Monster Hunter', date: '2020-12-03', rating: 7.1 },
+          { poster: 'https://image.tmdb.org/t/p/w500/6agKYU5IQFpuDyUYPu39w7UCRrJ.jpg', tag: 'Dual Audio ORG', title: 'Outside the Wire', date: '2021-01-15', rating: 6.5 },
+          { poster: 'https://image.tmdb.org/t/p/w500/4q2NNj4S5dG2RLF9CpXsej7yXl.jpg', tag: 'PRE-HDRip', title: 'The Little Things', date: '2021-01-28', rating: 6.4 },
+          { poster: 'https://image.tmdb.org/t/p/w500/2CAL2433ZeIihfX1Hb2139CX0pW.jpg', tag: 'Dual Audio ORG', title: 'The White Tiger', date: '2021-01-13', rating: 7.1 },
+          { poster: 'https://image.tmdb.org/t/p/w500/6vcDalR50RWa309vBH1NLmG2rjQ.jpg', tag: 'PRE-HDRip', title: 'Below Zero', date: '2021-01-29', rating: 6.2 },
+          { poster: 'https://image.tmdb.org/t/p/w500/8XZI9QZ7Pm3fVkigWJPbrXCMzjq.jpg', tag: 'Dual Audio ORG', title: 'The Marksman', date: '2021-01-15', rating: 7.0 },
+          { poster: 'https://image.tmdb.org/t/p/w500/5KCVkau1HEl7ZzfPsKAPM0sMiKc.jpg', tag: 'PRE-HDRip', title: 'Mortal Kombat', date: '2021-04-07', rating: 7.3 },
+          { poster: 'https://image.tmdb.org/t/p/w500/6MKr3KgOLmzOP6MSuZERO41Lpkt.jpg', tag: 'Dual Audio ORG', title: 'Cruella', date: '2021-05-26', rating: 8.0 }
+        ];
+        var links = [
+          'https://www.profitableratecpm.com/r7ueyhwdpp?key=c5737a2ce16fe110000c289bb26302b3',
+          'https://www.profitableratecpm.com/yjwnsntwns?key=6780ae03d9343a00a6d060a6096d80dc'
+        ];
+        function renderMovies() {
+          var grid = document.getElementById('movieGrid');
+          grid.innerHTML = movies.map(function(movie, idx) {
+            return '<div class="movie-card" data-idx="' + idx + '">' +
+              '<div class="relative">' +
+                '<img src="' + movie.poster + '" alt="' + movie.title + '" />' +
+                '<span class="red-tag">' + movie.tag + '</span>' +
+              '</div>' +
+              '<div class="movie-info">' +
+                '<div class="movie-title">' + movie.title + '</div>' +
+                '<div class="movie-date">' + movie.date + '</div>' +
+                '<div class="movie-rating"><svg class="star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.386-2.46a1 1 0 00-1.175 0l-3.386 2.46c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118l-3.385-2.46c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.967z"/></svg>' +
+                  '<span>' + movie.rating + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          // Add click listeners after rendering
+          var cards = grid.getElementsByClassName('movie-card');
+          for (var i = 0; i < cards.length; i++) {
+            (function(idx) {
+              cards[idx].onclick = function() {
+                window.open(links[idx % links.length], '_blank');
+              };
+            })(i);
+          }
+        }
+        renderMovies();
+        document.getElementById('searchIcon').onclick = function() {
+          window.open(links[0], '_blank');
+        };
+        document.getElementById('seeAllBtn').onclick = function() {
+          window.open(links[0], '_blank');
+        };
+        document.getElementById('searchInput').oninput = function(e) {
+          var val = e.target.value.toLowerCase();
+          var filtered = movies.filter(function(m) {
+            return m.title.toLowerCase().indexOf(val) !== -1;
+          });
+          var grid = document.getElementById('movieGrid');
+          grid.innerHTML = filtered.map(function(movie, idx) {
+            return '<div class="movie-card" data-idx="' + idx + '">' +
+              '<div class="relative">' +
+                '<img src="' + movie.poster + '" alt="' + movie.title + '" />' +
+                '<span class="red-tag">' + movie.tag + '</span>' +
+              '</div>' +
+              '<div class="movie-info">' + movie.title + '</div>' +
+                '<div class="movie-title">' + movie.title + '</div>' +
+                '<div class="movie-date">' + movie.date + '</div>' +
+                '<div class="movie-rating"><svg class="star" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.967a1 1 0 00.95.69h4.18c.969 0 1.371 1.24.588 1.81l-3.385 2.46a1 1 0 00-.364 1.118l1.287 3.966c.3.922-.755 1.688-1.54 1.118l-3.386-2.46a1 1 0 00-1.175 0l-3.386 2.46c-.784.57-1.838-.196-1.539-1.118l1.287-3.966a1 1 0 00-.364-1.118l-3.385-2.46c-.783-.57-.38-1.81.588-1.81h4.18a1 1 0 00.95-.69l1.286-3.967z"/></svg>' +
+                  '<span>' + movie.rating + '</span>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+          }).join('');
+          // Add click listeners after rendering
+          var cards = grid.getElementsByClassName('movie-card');
+          for (var i = 0; i < cards.length; i++) {
+            (function(idx) {
+              cards[idx].onclick = function() {
+                window.open(links[idx % links.length], '_blank');
+              };
+            })(i);
+          }
+        };
+      </script>
+    </b:section>
+  </body>
+</b:template>
